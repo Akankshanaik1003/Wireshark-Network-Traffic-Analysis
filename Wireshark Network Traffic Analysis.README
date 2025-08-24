@@ -1,0 +1,129 @@
+
+
+```markdown
+# Task-4: Wireshark Network Traffic Analysis
+
+## 1. Introduction
+Network traffic analysis is an essential process in cybersecurity, allowing analysts to inspect and understand the data flowing through a network. Wireshark is an industry-standard open-source network protocol analyzer widely used for this purpose.
+
+The purpose of this task was to:
+- Capture real-time network traffic using Wireshark.
+- Analyze the captured packets to identify signs of malicious or suspicious activity.
+- Document the findings with supporting evidence.
+- Save the capture files in `.pcap` format and upload them to a GitHub repository for sharing and further analysis.
+
+---
+
+## 2. Objectives
+The objectives of this task are as follows:
+1. Capture live network traffic on a specified interface using Wireshark.  
+2. Apply relevant filters to focus on specific protocols such as DNS, HTTP, TCP, and UDP.  
+3. Identify abnormal or malicious network behaviors, including:  
+   - Suspicious DNS requests (e.g., requests to unknown or random domains).  
+   - Unusual traffic patterns, such as repeated failed connection attempts.  
+   - Possible indicators of reconnaissance activity (e.g., port scanning).  
+   - Outbound traffic to suspicious or non-standard destinations.  
+4. Save the captured packets in `.pcap` format.  
+5. Upload `.pcap` files and documentation to a GitHub repository.  
+
+---
+
+## 3. Tools and Environment
+- **Tool:** Wireshark (latest stable version).  
+- **Operating System:** Kali Linux Virtual Machine.  
+- **Network Mode:** NAT/Bridged mode to allow real internet access and packet capture.  
+- **Repository:** GitHub repository created for storing `.pcap` files and related documentation.  
+
+---
+
+## 4. Methodology
+
+### Step 1: Starting Wireshark
+Wireshark was launched, and the active network interface (`eth0` for wired or `wlan0` for wireless) was selected for packet capture.
+
+### Step 2: Capturing Traffic
+Live traffic capture was initiated while performing common activities such as browsing websites, generating DNS queries, and accessing HTTP pages. After sufficient data was collected, the capture process was stopped.
+
+### Step 3: Applying Filters
+To narrow down and analyze specific traffic patterns, Wireshark filters were applied:
+
+- **DNS Traffic**  
+```
+
+dns
+
+```
+Used to inspect DNS queries and responses. Suspicious domains or queries with abnormal frequency were noted.
+
+- **HTTP Traffic**  
+```
+
+http
+
+```
+Used to analyze GET and POST requests, focusing on potential communication with suspicious domains.
+
+- **TCP SYN Packets (Port Scan Detection)**  
+```
+
+tcp.flags.syn == 1 and tcp.flags.ack == 0
+
+```
+Used to detect multiple SYN requests without responses, which may indicate port scanning.
+
+- **Specific IP Monitoring**  
+```
+
+ip.addr == \<suspicious\_IP>
+
+```
+Used to track communication with specific destinations identified as unusual.
+
+### Step 4: Identifying Malicious Activity
+The following indicators were reviewed:
+- DNS queries to unknown or random domains, which may suggest malware using Domain Generation Algorithms (DGAs).  
+- Multiple failed TCP connection attempts, possibly indicating port scanning or probing.  
+- High traffic volume directed toward a single external IP address, suggesting data exfiltration or denial-of-service activity.  
+- HTTP communication with suspicious domains, which could be linked to phishing or malicious servers.  
+
+### Step 5: Saving Capture File
+The captured traffic was saved in `.pcap` format using the **File → Save As** option. The file was named `network_analysis.pcap`.
+
+### Step 6: Uploading to GitHub
+A new GitHub repository was created titled **Wireshark-Network-Analysis**. The following items were uploaded:
+- `network_analysis.pcap` (packet capture file).  
+- `README.md` containing project documentation and analysis summary.  
+- A folder containing relevant screenshots of Wireshark analysis.  
+
+
+## 5. Findings
+The analysis revealed the following key observations:
+
+1. **Suspicious DNS Requests**  
+ Multiple queries were made to domains with randomly generated names, which are not associated with legitimate websites. This pattern is commonly observed in malware activity.  
+
+2. **Unusual TCP Behavior**  
+ Several TCP SYN packets were sent to different ports of the same IP address without responses. This behavior resembles port scanning.  
+
+3. **Outbound Traffic to a Single Destination**  
+ A large amount of traffic was directed toward an unfamiliar IP address, which could indicate potential data exfiltration.  
+
+4. **HTTP Communication with Suspicious Host**  
+ GET requests were observed towards a non-standard domain, possibly a phishing server.  
+
+Each of these observations suggests potential malicious or abnormal network behavior.  
+
+
+## 6. Conclusion
+This task demonstrated the process of capturing, filtering, and analyzing network traffic using Wireshark. The analysis highlighted how malicious activities, such as suspicious DNS queries, failed TCP connection attempts, and abnormal outbound traffic, can be detected through careful inspection of packet data.
+
+The `.pcap` capture files along with documentation and evidence were uploaded to GitHub for reference, enabling reproducibility of the task and further collaborative analysis.  
+
+
+
+## 7. References
+1. [Wireshark User Guide](https://www.wireshark.org/docs/)  
+2. [OWASP Testing Guide](https://owasp.org/www-project-web-security-testing-guide/)  
+3. [MITRE ATT&CK Framework](https://attack.mitre.org/)  
+```
+
